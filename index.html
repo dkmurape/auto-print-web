@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiosk Print Agent — Silent Printing for Every Print Shop</title>
+  <meta name="description" content="Kiosk Print Agent auto-prints cloud jobs silently from the system tray. Paid & free modes, earnings ledger, B&W ₹1 / Color ₹3 pricing, UPI payments — sell online, print offline.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- Floating colour orbs behind every glass surface. Decorative only. -->
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb orb-blue"></span>
+    <span class="orb orb-cyan"></span>
+    <span class="orb orb-violet"></span>
+    <span class="orb orb-green"></span>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Kiosk Print Agent — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="#fff"/><path d="M15 3v4h4" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 14h8M8 17h5" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">Kiosk Print Agent</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pages">Pages</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#download">Download for Windows</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" id="menuBtn">
+        <span class="visually-hidden">Open menu</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pages">Pages</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <!-- ================= HERO ================= -->
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Windows desktop agent · v1.6.4</p>
+        <h1>Print jobs land, then print themselves.</h1>
+        <p class="hero-sub">Customers pay online on the website, the job reaches your shop computer, and Kiosk Print Agent prints it silently from the tray — no dialog boxes, no interruptions, no manual file handling.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">Download for Windows</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <ul class="hero-points">
+          <li>B&amp;W ₹1 / page · Color ₹3 / page</li>
+          <li>Paid &amp; free mode toggle</li>
+          <li>Works offline in the tray</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock-window">
+          <div class="mock-titlebar">
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+            <span class="mock-title">Kiosk Print Agent</span>
+            <span class="mock-badge">LIVE</span>
+          </div>
+          <div class="mock-body">
+            <aside class="mock-side">
+              <span class="mock-brand"><i></i>Kiosk</span>
+              <span class="mock-nav active">Overview</span>
+              <span class="mock-nav">Cloud Setup</span>
+              <span class="mock-nav">Settings</span>
+              <span class="mock-nav">History</span>
+              <span class="mock-status"><i></i>Printer ready</span>
+            </aside>
+            <div class="mock-main">
+              <strong class="mock-h">Today’s overview</strong>
+              <div class="mock-cards">
+                <div class="mock-card"><small>Aaj ki kamai</small><b>₹480</b><span>16 jobs</span></div>
+                <div class="mock-card"><small>Aaj ke pages</small><b>84</b><span>B&amp;W ₹1 · Color ₹3</span></div>
+                <div class="mock-card"><small>Mode</small><b>Paid</b><span>UPI accepted</span></div>
+              </div>
+              <div class="mock-job">
+                <span class="mock-file">assignment-notes.pdf</span>
+                <span class="mock-state done">Printed ✓</span>
+              </div>
+              <div class="mock-job">
+                <span class="mock-file">photo-print-4x6.jpg</span>
+                <span class="mock-state done">Printed ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats wrap" aria-label="Highlights">
+      <div class="glass stat">
+        <b>0</b><span>dialog boxes while printing</span>
+      </div>
+      <div class="glass stat">
+        <b>24×7</b><span>runs silently in the tray</span>
+      </div>
+      <div class="glass stat">
+        <b>₹1 / ₹3</b><span>B&amp;W &amp; color per page, your rates</span>
+      </div>
+      <div class="glass stat">
+        <b>1-click</b><span>reprint &amp; delete from history</span>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section wrap" id="features">
+      <p class="section-eyebrow">Why shops switch</p>
+      <h2>Everything a print counter needs, nothing it doesn’t.</h2>
+      <p class="section-sub">One small Windows app that sits in the tray, watches the cloud for paid jobs, and keeps a clean local ledger of every page and rupee.</p>
+      <div class="grid grid-3">
+        <article class="glass feature-card reveal">
+          <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></span>
+          <h3>Silent background printing</h3>
+          <p>Paid jobs download and print automatically in the background — no print dialog, no “Save as”, no babysitting the counter while a customer waits.</p>
+        </article>
+        <article class="glass feature-card reveal">
+          <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.6 11 3.5 3.5 0 0 1 17.5 18H7Z"/><path d="M12 12v7M9.5 16.5 12 19l2.5-2.5"/></svg></span>
+          <h3>Cloud setup in seconds</h3>
+          <p>Paste your API URL, Kiosk ID and enrollment secret once. The agent enrolls, gets its token, and starts reconciling paid jobs on its own.</p>
+        </article>
+        <article class="glass feature-card reveal">
+          <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.1-1.6-2-3.4-2.5 1a7 7 0 0 0-2.4-1.4L13.7 2.6h-3.4L9.9 5.2a7 7 0 0 0-2.4 1.4l-2.5-1-2 3.4 2.1 1.6a7 7 0 0 0 0 2.8L3 15l2 3.4 2.5-1a7 7 0 0 0 2.4 1.4l.4 2.6h3.4l.4-2.6a7 7 0 0 0 2.4-1.4l2.5 1 2-3.4-2.1-1.6c.09-.45.14-.92.14-1.4Z"/></svg></span>
+          <h3>Paid or free, your call</h3>
+          <p>Toggle Paid/Free mode anytime. Set your own B&amp;W and color per-page rates and your UPI ID — pricing applies to new jobs instantly.</p>
+        </article>
+        <article class="glass feature-card reveal">
+          <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <h3>Full print history</h3>
+          <p>Every job — file name, pages, amount, time — is kept in a searchable local ledger with reprint and delete right on the row.</p>
+        </article>
+        <article class="glass feature-card reveal">
+          <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <h3>Locked-down &amp; private</h3>
+          <p>No DevTools, no right-click inspect, sandboxed renderer. Customer file names and earnings stay on your machine, never on display.</p>
+        </article>
+        <article class="glass feature-card reveal">
+          <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span>
+          <h3>Starts with Windows</h3>
+          <p>Installed once, it launches itself at login and lives in the tray. Close the window and it keeps printing — exit only from the tray menu.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section wrap" id="how">
+      <p class="section-eyebrow">How it works</p>
+      <h2>From “pay online” to paper in hand — in three steps.</h2>
+      <div class="grid grid-3 steps">
+        <article class="glass step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Customer pays on the website</h3>
+          <p>They upload their file and pay by UPI on your print website. The job is marked PAID against your Kiosk ID.</p>
+        </article>
+        <article class="glass step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Agent picks it up silently</h3>
+          <p>Kiosk Print Agent polls the cloud, downloads the file, counts pages and sends it straight to your printer.</p>
+        </article>
+        <article class="glass step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>You collect &amp; hand over</h3>
+          <p>The print is ready at your counter. Earnings and pages are already in your dashboard and history ledger.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PAGES ================= -->
+    <section class="section wrap" id="pages">
+      <p class="section-eyebrow">Inside the app</p>
+      <h2>One page at a time. Zero clutter.</h2>
+      <p class="section-sub">The left menu switches pages like real desktop software — Overview only shows the dashboard, Cloud only the cloud setup, and so on.</p>
+      <div class="grid grid-2">
+        <article class="glass page-card reveal">
+          <span class="page-tag">Overview</span>
+          <h3>Dashboard at a glance</h3>
+          <p>Printer status (online/offline), today’s earnings, today’s pages and the current Paid/Free mode — the four numbers a shop actually checks.</p>
+          <ul class="mini-list">
+            <li>Live printer badge</li>
+            <li>Today’s kamai &amp; pages</li>
+            <li>Mode synced from Settings</li>
+          </ul>
+        </article>
+        <article class="glass page-card reveal">
+          <span class="page-tag">Cloud Setup</span>
+          <h3>Connect once, forget it</h3>
+          <p>API URL, Kiosk ID, enrollment secret and Connect button. Save once and the agent enrolls itself — the secret never leaves the main process.</p>
+          <ul class="mini-list">
+            <li>One-time enrollment</li>
+            <li>Token stored locally</li>
+            <li>Auto-reconcile paid jobs</li>
+          </ul>
+        </article>
+        <article class="glass page-card reveal">
+          <span class="page-tag">Settings</span>
+          <h3>Your rates, your rules</h3>
+          <p>Flip between Paid and Free mode, set B&amp;W ₹1 / Color ₹3 per page (or your own rates), and add the UPI ID customers pay to.</p>
+          <ul class="mini-list">
+            <li>Paid / Free toggle</li>
+            <li>B&amp;W &amp; color fees</li>
+            <li>UPI ID for payments</li>
+          </ul>
+        </article>
+        <article class="glass page-card reveal">
+          <span class="page-tag">History</span>
+          <h3>Every page, accounted</h3>
+          <p>A searchable table of everything printed — file name, pages, amount and time — with reprint and delete on every row.</p>
+          <ul class="mini-list">
+            <li>Search by file name</li>
+            <li>Reprint in one click</li>
+            <li>Delete &amp; pager</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section wrap" id="pricing">
+      <p class="section-eyebrow">Pricing</p>
+      <h2>Simple per-page rates. Your shop, your prices.</h2>
+      <p class="section-sub">Defaults are B&amp;W ₹1 and Color ₹3 per page — change them in Settings any time and new jobs follow instantly.</p>
+      <div class="grid grid-2 pricing-grid">
+        <article class="glass price-card reveal">
+          <span class="price-tag">Black &amp; White</span>
+          <p class="price"><b>₹1</b><span> / page</span></p>
+          <p>Notes, assignments, forms and everyday documents — the bulk of counter printing.</p>
+          <ul class="mini-list">
+            <li>Default rate, editable</li>
+            <li>Counted automatically</li>
+            <li>Added to today’s earnings</li>
+          </ul>
+        </article>
+        <article class="glass price-card featured reveal">
+          <span class="price-tag">Color</span>
+          <p class="price"><b>₹3</b><span> / page</span></p>
+          <p>Photos, projects and colourful prints — priced higher because your ink costs more.</p>
+          <ul class="mini-list">
+            <li>Default rate, editable</li>
+            <li>Separate color fee</li>
+            <li>UPI payments supported</li>
+          </ul>
+          <span class="featured-badge">Most shops start here</span>
+        </article>
+      </div>
+      <p class="pricing-note">Running a free camp or school desk? Flip Settings to <strong>Free mode</strong> and jobs print without charging — same agent, one toggle.</p>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section wrap" id="faq">
+      <p class="section-eyebrow">FAQ</p>
+      <h2>Questions shop owners actually ask.</h2>
+      <div class="faq-list">
+        <details class="glass faq-item">
+          <summary>Do I need to keep the app window open?</summary>
+          <p>No. The agent lives in the Windows tray and prints in the background. Close the window and it keeps working — to quit completely, use <em>Exit</em> from the tray menu.</p>
+        </details>
+        <details class="glass faq-item">
+          <summary>What happens if the printer is offline?</summary>
+          <p>The job is held and retried. The Overview card and sidebar status turn red and show the printer name, so you know before a customer reaches the counter.</p>
+        </details>
+        <details class="glass faq-item">
+          <summary>Can I change my per-page rates?</summary>
+          <p>Any time, in Settings. Change the B&amp;W or color fee and save — new jobs use the new rates immediately, old history stays untouched.</p>
+        </details>
+        <details class="glass faq-item">
+          <summary>Is my enrollment secret safe?</summary>
+          <p>Yes. The secret is used only by the main process to enroll once and receive a token. It is never sent to the dashboard window or shown to customers.</p>
+        </details>
+        <details class="glass faq-item">
+          <summary>Does it start automatically with Windows?</summary>
+          <p>Yes — the installed app registers itself to launch at login, so your counter PC is ready the moment you switch it on.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= DOWNLOAD ================= -->
+    <section class="section wrap" id="download">
+      <div class="glass download-card reveal">
+        <p class="section-eyebrow">Get started</p>
+        <h2>Put printing on autopilot today.</h2>
+        <p>Download the Windows installer, fill in your Cloud Setup once, and let paid jobs print themselves while you serve the counter.</p>
+        <div class="download-actions">
+          <a class="btn btn-primary" id="downloadBtn" href="#" download>Download for Windows</a>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+        <ul class="hero-points">
+          <li>Windows 10 / 11</li>
+          <li>Works in the system tray</li>
+          <li>Free mode built in</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Kiosk Print Agent — back to top">
+        <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="#fff"/><path d="M15 3v4h4" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">Kiosk Print Agent</span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#download">Download</a>
+      </nav>
+      <p class="footer-note">© <span id="year">2026</span> Kiosk Print Agent · Built for print shops.</p>
+    </div>
+  </footer>
+</body>
+</html>
