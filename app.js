@@ -51,12 +51,13 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ---------- Download button ----------
-     Point this at your hosted .exe when the installer is published.
-     Until then the button scrolls to #download (already there) and the
-     href="#" placeholder is replaced below once configured. */
-  var DOWNLOAD_URL = ""; // e.g. "https://your-site.vercel.app/downloads/Kiosk-Print-Agent-Setup.exe"
+     Latest Windows installer is published by the GitHub Action in the
+     auto-print-release repo under a stable name, so this URL always
+     resolves to the newest build. */
+  var DOWNLOAD_URL = "https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe";
   var downloadBtn = document.getElementById("downloadBtn");
   if (downloadBtn && DOWNLOAD_URL) {
     downloadBtn.setAttribute("href", DOWNLOAD_URL);
+    downloadBtn.removeAttribute("download"); // cross-origin download attribute is ignored anyway; let GitHub serve it
   }
 })();
