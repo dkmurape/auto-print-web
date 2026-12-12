@@ -53,11 +53,40 @@
   /* ---------- Download button ----------
      Latest Windows installer is published by the GitHub Action in the
      auto-print-release repo under a stable name, so this URL always
-     resolves to the newest build. */
-  var DOWNLOAD_URL = "https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe";
+     resolves to the newest build. Nothing here is version-pinned: the
+     /latest/ alias is what makes a new release show up with no edits. */
+  var RELEASE_REPO = "dkmurape/auto-print-release";
+  var DOWNLOAD_URL =
+    "https://github.com/" + RELEASE_REPO + "/releases/latest/download/KioskPrintAgent-Setup.exe";
+
   var downloadBtn = document.getElementById("downloadBtn");
-  if (downloadBtn && DOWNLOAD_URL) {
+  if (downloadBtn) {
     downloadBtn.setAttribute("href", DOWNLOAD_URL);
     downloadBtn.removeAttribute("download"); // cross-origin download attribute is ignored anyway; let GitHub serve it
+  }
+
+  /* ---------- Version label ----------
+     The tag shown next to the download is read from the release itself, so
+     the page never advertises a stale version number. If the API call fails
+     (offline, rate-limited) the labels keep their "latest build" fallback. */
+  var versionEls = document.querySelectorAll("[data-agent-version]");
+  if (versionEls.length && window.fetch) {
+    fetch("https://api.github.com/repos/" + RELEASE_REPO + "/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("release lookup failed");
+        return res.json();
+      })
+      .then(function (release) {
+        var tag = String(release.tag_name || "").replace(/^v/, "");
+        if (!tag) return;
+        Array.prototype.forEach.call(versionEls, function (el) {
+          el.textContent = tag;
+        });
+      })
+      .catch(function () {
+        /* fallback text already in the markup */
+      });
   }
 })();
