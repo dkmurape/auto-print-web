@@ -50,27 +50,39 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* ---------- Download button ----------
-     Latest Windows installer is published by the GitHub Action in the
-     auto-print-release repo under a stable name, so this URL always
-     resolves to the newest build. Nothing here is version-pinned: the
-     /latest/ alias is what makes a new release show up with no edits. */
+  /* ---------- Latest release (version + download + size) ----------
+     Landing page always points to the newest release. We resolve the actual
+     .exe asset from the GitHub API so the release can use a versioned file
+     name (no fixed/stable asset name required). Fallback href in markup
+     points to the latest release page. */
   var RELEASE_REPO = "dkmurape/auto-print-release";
-  var DOWNLOAD_URL =
-    "https://github.com/" + RELEASE_REPO + "/releases/latest/download/KioskPrintAgent-Setup.exe";
+  var LATEST_PAGE = "https://github.com/" + RELEASE_REPO + "/releases/latest";
 
-  var downloadBtn = document.getElementById("downloadBtn");
-  if (downloadBtn) {
-    downloadBtn.setAttribute("href", DOWNLOAD_URL);
-    downloadBtn.removeAttribute("download"); // cross-origin download attribute is ignored anyway; let GitHub serve it
+  function formatMb(bytes) {
+    var n = Number(bytes);
+    if (!isFinite(n) || n <= 0) return "";
+    return (n / (1024 * 1024)).toFixed(1) + " MB";
   }
 
-  /* ---------- Version label ----------
-     The tag shown next to the download is read from the release itself, so
-     the page never advertises a stale version number. If the API call fails
-     (offline, rate-limited) the labels keep their "latest build" fallback. */
+  function pickExeAsset(release) {
+    var assets = (release && release.assets) || [];
+    for (var i = 0; i < assets.length; i++) {
+      var name = String(assets[i].name || "");
+      if (/\.exe$/i.test(name)) return assets[i];
+    }
+    return assets[0] || null;
+  }
+
+  var downloadBtns = document.querySelectorAll("[data-download-btn]");
   var versionEls = document.querySelectorAll("[data-agent-version]");
-  if (versionEls.length && window.fetch) {
+  var sizeEls = document.querySelectorAll("[data-download-size]");
+  var nameEls = document.querySelectorAll("[data-download-name]");
+
+  Array.prototype.forEach.call(downloadBtns, function (btn) {
+    if (!btn.getAttribute("href")) btn.setAttribute("href", LATEST_PAGE);
+  });
+
+  if (window.fetch) {
     fetch("https://api.github.com/repos/" + RELEASE_REPO + "/releases/latest", {
       headers: { Accept: "application/vnd.github+json" },
     })
@@ -80,13 +92,30 @@
       })
       .then(function (release) {
         var tag = String(release.tag_name || "").replace(/^v/, "");
-        if (!tag) return;
-        Array.prototype.forEach.call(versionEls, function (el) {
-          el.textContent = tag;
+        var asset = pickExeAsset(release);
+        var url = (asset && asset.browser_download_url) || LATEST_PAGE;
+        var size = asset ? formatMb(asset.size) : "";
+        var name = asset ? String(asset.name || "") : "Windows installer";
+
+        Array.prototype.forEach.call(downloadBtns, function (btn) {
+          btn.setAttribute("href", url);
+          btn.removeAttribute("download");
         });
+        if (tag) {
+          Array.prototype.forEach.call(versionEls, function (el) { el.textContent = tag; });
+        }
+        if (size) {
+          Array.prototype.forEach.call(sizeEls, function (el) { el.textContent = size; });
+        }
+        if (name) {
+          Array.prototype.forEach.call(nameEls, function (el) {
+            el.textContent = name;
+            if (el.tagName === "A") el.setAttribute("href", url);
+          });
+        }
       })
       .catch(function () {
-        /* fallback text already in the markup */
+        /* fallback text/href already in the markup */
       });
   }
 })();

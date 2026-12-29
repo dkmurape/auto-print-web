@@ -36,7 +36,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary btn-sm header-cta" href="https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe" target="_blank" rel="noopener">Download for Windows</a>
+      <a class="btn btn-primary btn-sm header-cta" data-download-btn href="https://github.com/dkmurape/auto-print-release/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" id="menuBtn">
         <span class="visually-hidden">Open menu</span>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -49,7 +49,7 @@
       <a href="#pages">Pages</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe" target="_blank" rel="noopener">Download</a>
+      <a data-download-btn href="https://github.com/dkmurape/auto-print-release/releases/latest" target="_blank" rel="noopener">Download</a>
     </nav>
   </header>
 
@@ -62,7 +62,7 @@
         <h1>Print, hisab aur CSC kaam — <span class="brand-accent">ek hi app</span> se.</h1>
         <p class="hero-sub">Customers pay online, the job reaches your shop computer, and PrintMitra prints it silently from the tray — no dialogs, no interruptions. And when the counter work starts, 8 CSC tools are already inside: ID/photo cropper, PDF merger, khasra scale, hisab-kitab ledger and a live Govt Jobs feed.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe" target="_blank" rel="noopener">Download for Windows</a>
+          <a class="btn btn-primary" data-download-btn href="https://github.com/dkmurape/auto-print-release/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
         <ul class="hero-points">
@@ -280,7 +280,7 @@
         <article class="glass feature-card reveal">
           <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
           <h3>Govt Jobs Feed</h3>
-          <p>Live sarkari naukri listings with photos, category &amp; qualification filters, bookmarks, last-date alerts and one-tap details.</p>
+          <p>Live sarkari naukri &mdash; all states, clean photo cards, state/category filters, bookmarks, last-date alerts, and one-tap details with Download Notification / Apply Online / Official Website links.</p>
         </article>
       </div>
     </section>
@@ -341,13 +341,13 @@
           <summary>Does it start automatically with Windows?</summary>
           <p>Yes — the installed app registers itself to launch at login, so your counter PC is ready the moment you switch it on.</p>
         </details>
-        <details class="glass faq-item">
+                <details class="glass faq-item">
           <summary>Are the CSC tools online? Is my data uploaded?</summary>
-          <p>No upload at all. ID cropper, photo layout, PDF merger, khasra scale, KrutiDev converter, thumb cleaner and hisab-kitab all process files on your own PC. The Govt Jobs page only fetches a public news feed (FreeJobAlert / SarkariResult) — nothing of yours leaves the shop.</p>
+          <p>No upload at all. ID cropper, photo layout, PDF merger, khasra scale, KrutiDev converter, thumb cleaner and hisab-kitab all process files on your own PC. The Govt Jobs page only fetches public job listings from Kiran News Agency (51 category/state pages) &mdash; nothing of yours leaves the shop.</p>
         </details>
         <details class="glass faq-item">
           <summary>What is the Govt Jobs page?</summary>
-          <p>A live feed of sarkari naukri listings shown as photo cards. Filter by category (Central / State (MP) / Other) and qualification, bookmark the ones customers ask about, and get a warning when a last date is within 7 days.</p>
+          <p>A live feed of sarkari naukri from Kiran News Agency, covering all states (Central / State / Other) with a state filter. Jobs show as clean photo cards with the last date, bookmarks, and a 7-day deadline warning. Open a job to see full details and real links &mdash; Download Notification, Apply Online, Official Website &mdash; which open in your browser.</p>
         </details>
       </div>
     </section>
@@ -359,13 +359,24 @@
         <h2>Put printing on autopilot today.</h2>
         <p>Download the Windows installer, fill in your Cloud Setup once, and let paid jobs print themselves while you serve the counter.</p>
         <div class="download-actions">
-          <a class="btn btn-primary" id="downloadBtn" href="https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe" target="_blank" rel="noopener">Download for Windows</a>
+          <a class="btn btn-primary" id="downloadBtn" data-download-btn href="https://github.com/dkmurape/auto-print-release/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
           <a class="btn btn-ghost" href="#features">Explore features</a>
         </div>
-        <p class="download-meta">
-          <a href="https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe" target="_blank" rel="noopener">KioskPrintAgent-Setup.exe</a>
-          · v<span data-agent-version>1.7.0</span> · Windows 10 / 11
+                <p class="download-meta">
+          <a data-download-btn data-download-name href="https://github.com/dkmurape/auto-print-release/releases/latest" target="_blank" rel="noopener">PrintMitra_1.7.0_x64-setup.exe</a>
+          <span class="meta-sep" aria-hidden="true">&bull;</span>
+          <span>v<span data-agent-version>1.7.0</span></span>
+          <span class="meta-sep" aria-hidden="true">&bull;</span>
+          <span data-download-size>~9 MB</span>
+          <span class="meta-sep" aria-hidden="true">&bull;</span>
+          <span>Windows 10 / 11</span>
         </p>
+        <div class="trust-row" aria-label="Download trust">
+          <span class="trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3Z"/><path d="m9 12 2 2 4-5"/></svg>Virus-free installer</span>
+          <span class="trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 9 18l-5-5"/></svg>No adware / no bundle</span>
+          <span class="trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>Direct GitHub download</span>
+          <span class="trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Runs locally on your PC</span>
+        </div>
         <ul class="hero-points">
           <li>Windows 10 / 11</li>
           <li>Works in the system tray</li>
@@ -385,7 +396,7 @@
         <a href="#features">Features</a>
         <a href="#suite">CSC Suite</a>
         <a href="#pricing">Pricing</a>
-        <a href="https://github.com/dkmurape/auto-print-release/releases/latest/download/KioskPrintAgent-Setup.exe" target="_blank" rel="noopener">Download</a>
+        <a data-download-btn href="https://github.com/dkmurape/auto-print-release/releases/latest" target="_blank" rel="noopener">Download</a>
       </nav>
       <p class="footer-note">© <span id="year">2026</span> PrintMitra · Made for print shops &amp; CSC kendras.</p>
     </div>
